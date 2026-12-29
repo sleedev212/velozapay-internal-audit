@@ -1,0 +1,6 @@
+streamlit>=1.50
+polars>=1.25
+numpy>=1.26
+pandas>=2.2
+altair>=5.5
+pyarrow>=18
