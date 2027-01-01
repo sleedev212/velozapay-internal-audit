@@ -298,7 +298,7 @@ with tab1:
         score_line = alt.Chart(alt.Data(values=[{"v": min_score}])).mark_rule(strokeDash=[5, 5]).encode(x="v:Q")
         dti_line = alt.Chart(alt.Data(values=[{"v": max_dti}])).mark_rule(strokeDash=[5, 5]).encode(y="v:Q")
         st.altair_chart((points + score_line + dti_line).properties(height=320), width="stretch")
-        st.caption(""All 10,000 records are tested for approved applications (credit score vs. DTI ratio); passing points are capped at a 1,500-record sample to prevent browser lag and overplotting."")
+        st.caption("All 10,000 records are tested for approved applications (credit score vs. DTI ratio); passing points are capped at a 1,500-record sample to prevent browser lag and overplotting.")
 
     st.subheader("Control results")
     st.dataframe(summary, width="stretch", hide_index=True)
