@@ -254,17 +254,32 @@ with tab1:
     left, right = st.columns(2)
     with left:
         st.subheader("Exception rate by control")
+        chart_data = summary.to_pandas()
+        chart_data["Exception rate label"] = chart_data["Exception rate (%)"].map(
+            lambda rate: f"{rate:.2f}%"
+        )
+        max_rate = chart_data["Exception rate (%)"].max()
+        rate_scale = alt.Scale(domainMax=max_rate * 1.15 if max_rate else 1)
         bars = (
-            alt.Chart(summary.to_pandas())
-            .mark_bar()
+            alt.Chart(chart_data)
+            .mark_bar(color="#E45756")
             .encode(
-                x=alt.X("Exception rate (%):Q"),
+                x=alt.X("Exception rate (%):Q", scale=rate_scale),
                 y=alt.Y("Control:N", sort=None, title=None, axis=alt.Axis(labelLimit=220)),
                 tooltip=["Control ID", "Population tested", "Exceptions", "Exception rate (%)"],
             )
             .properties(height=320)
         )
-        st.altair_chart(bars, width="stretch")
+        bar_labels = (
+            alt.Chart(chart_data)
+            .mark_text(align="left", dx=5)
+            .encode(
+                x=alt.X("Exception rate (%):Q", scale=rate_scale),
+                y=alt.Y("Control:N", sort=None, title=None, axis=alt.Axis(labelLimit=220)),
+                text="Exception rate label:N",
+            )
+        )
+        st.altair_chart(bars + bar_labels, width="stretch")
 
     with right:
         st.subheader("Approved applications: score vs. DTI")
