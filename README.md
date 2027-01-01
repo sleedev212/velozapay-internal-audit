@@ -376,5 +376,7 @@ can use Python-based analytics to improve exception
 identification, control monitoring, and audit documentation.
 
 **Project Classification:** Portfolio Simulation
+
 **Data Classification:** Synthetic / Non-Production
+
 **Framework:** Automated Internal Control Testing
