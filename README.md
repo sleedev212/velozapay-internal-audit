@@ -2,6 +2,8 @@
 
 # VelozaPay | Internal Controls & Third-Party Risk Audit
 
+> **Data Privacy & Confidentiality Disclaimer:** This project uses 100% synthetic data generated programmatically via NumPy. No confidential, proprietary, non-public, or personally identifiable information (PII) from any employer, client, financial institution, or third party was used in the development, testing, or demonstration of this application. All entity names, customer records, and financial transactions are entirely fictional.
+
 ## Project Overview
 
 VelozaPay is a simulated consumer fintech platform offering
